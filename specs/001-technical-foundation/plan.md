@@ -20,6 +20,21 @@ It deliberately excludes catalogue and registration workflows.
 LocalDB on localhost with Windows Authentication,
 React 19, Bootstrap, Vite or the project-selected React build tool
 
+**Package Management**: Central Package Management (CPM) MUST be used for all NuGet
+packages in the solution through a root `Directory.Packages.props` file. Package
+versions MUST be declared centrally, and project files MUST not repeat package
+versions.
+
+**NuGet Security Auditing**: NuGet security audits MUST report only Low or None severity
+vulnerabilities. The solution MUST NOT be approved with Moderate, High, or Critical
+package vulnerability findings. Audit configuration MUST include NuGet auditing in all
+dependency modes and repository build scripts MUST fail on Moderate, High, or Critical
+findings.
+
+**Compilation Warnings**: The solution MUST compile with zero warnings. Repository build
+scripts MUST treat compiler and analyzer warnings as errors, and approval MUST be blocked
+until every warning is resolved or explicitly removed by the project configuration.
+
 **Storage**: SQL Server LocalDB on localhost, accessed through Windows Authentication
 and Entity Framework Core with the repository pattern
 
@@ -36,7 +51,8 @@ later acceptance testing; no Phase 0 latency threshold is introduced
 
 **Constraints**: API-first architecture, presentation-only frontend, repository pattern,
 EF Core, SQL Server LocalDB on localhost with Windows Authentication, feature-based
-folders, Dependency Injection, async I/O, and no
+folders, Central Package Management for all NuGet dependencies, Dependency Injection,
+async I/O, and no
 automatic reset/archive/delete behavior
 
 **Scale/Scope**: Exactly 3 activities, 8 sessions, 10 places per session, and
@@ -72,6 +88,7 @@ specs/001-technical-foundation/
 ### Source Code (repository root)
 
 ```text
+Directory.Packages.props
 src/
 ├── EventPass.Api/
 │   ├── Features/
@@ -97,6 +114,9 @@ tests/
 **Structure Decision**: Use a web application with separate API and frontend roots,
 plus feature-based API folders and architectural domain/application/infrastructure
 boundaries. The frontend contains only the shell and presentation concerns in this phase.
+All NuGet package versions MUST be centrally managed from the solution-root
+`Directory.Packages.props`; individual project files declare package references without
+version attributes.
 
 ## Complexity Tracking
 

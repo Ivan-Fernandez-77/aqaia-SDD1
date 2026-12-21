@@ -50,3 +50,20 @@
 - **Rationale:** It matches the constitution and establishes a merge-quality baseline.
 - **Alternatives considered:** Deferring tests to Phase 4; explicitly prohibited by the
   roadmap and constitution.
+
+## Decision: NuGet package security audit
+
+- **Decision:** Configure NuGet auditing as a merge-quality gate and require every
+  finding to have Low or None severity.
+- **Rationale:** This is a stricter, explicit Phase 0 dependency-security requirement.
+  Moderate, High, or Critical package vulnerabilities block approval.
+- **Alternatives considered:** Permitting moderate or higher findings with later
+  remediation; these are incompatible with the requested security threshold.
+
+## Decision: Zero-warning compilation
+
+- **Decision:** Configure the solution and repository build scripts to treat compiler
+  and analyzer warnings as errors, requiring a warning-free build.
+- **Rationale:** This makes warning-free compilation an explicit merge and acceptance gate.
+- **Alternatives considered:** Allowing warnings with a backlog or ignoring selected
+  warnings; neither satisfies the requested zero-warning requirement.
