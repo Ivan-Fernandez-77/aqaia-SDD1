@@ -47,3 +47,7 @@
   reproducible pass/failure results.
 - Confirm foundation test coverage includes fixed initialization, independent identities,
   persistence boundaries, and capacity data invariants.
+- Run `dotnet build EventPass.slnx --no-restore` and confirm 0 warnings and 0 errors.
+- Run `dotnet test EventPass.slnx --no-build` and confirm all foundation tests pass.
+- Run `scripts/verify-nuget.ps1` and confirm no vulnerable NuGet packages remain.
+- Run `scripts/phase1.ps1` for restore, build, tests, and formatting validation.

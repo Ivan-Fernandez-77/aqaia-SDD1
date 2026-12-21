@@ -5,4 +5,10 @@
     <Project Path="src/EventPass.Domain/EventPass.Domain.csproj" />
     <Project Path="src/EventPass.Infrastructure/EventPass.Infrastructure.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EventPass.Api.IntegrationTests/EventPass.Api.IntegrationTests.csproj" />
+    <Project Path="tests/EventPass.Application.UnitTests/EventPass.Application.UnitTests.csproj" />
+    <Project Path="tests/EventPass.Domain.UnitTests/EventPass.Domain.UnitTests.csproj" />
+    <Project Path="tests/EventPass.Infrastructure.IntegrationTests/EventPass.Infrastructure.IntegrationTests.csproj" />
+  </Folder>
 </Solution>

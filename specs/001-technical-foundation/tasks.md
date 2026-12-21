@@ -49,42 +49,42 @@ quality tooling.
 
 **CRITICAL**: No user-story work can begin until this phase is complete.
 
-- [ ] T014 Add centrally managed Entity Framework Core and SQL Server provider packages
+- [X] T015 Add centrally managed Entity Framework Core and SQL Server provider packages
   through `Directory.Packages.props` and package references in
   `src/EventPass.Infrastructure/EventPass.Infrastructure.csproj`
-- [ ] T015 Configure Dependency Injection and application startup in
+- [X] T016 Configure Dependency Injection and application startup in
   `src/EventPass.Api/Program.cs`
-- [ ] T016 Create the EF Core database context in
+- [X] T017 Create the EF Core database context in
   `src/EventPass.Infrastructure/Persistence/EventPassDbContext.cs`
-- [ ] T017 Add repository abstractions in
+- [X] T018 Add repository abstractions in
   `src/EventPass.Application/Abstractions/`
-- [ ] T018 Add the SQL Server LocalDB repository implementation in
+- [X] T019 Add the SQL Server LocalDB repository implementation in
   `src/EventPass.Infrastructure/Repositories/`
-- [ ] T019 [P] Create `Activity.Id`, `Activity.name`, and
+- [X] T020 [P] Create `Activity.Id`, `Activity.name`, and
   `Activity.fixedDisplayContent` as defined in
   `specs/001-technical-foundation/data-model.md` in `src/EventPass.Domain/`
-- [ ] T020 [P] Create `Session.activityIdentity`, `Session.weekday`, `Session.startTime`,
+- [X] T021 [P] Create `Session.activityIdentity`, `Session.weekday`, `Session.startTime`,
   and `Session.capacityLimit` as defined in
   `specs/001-technical-foundation/data-model.md` in `src/EventPass.Domain/`
-- [ ] T021 [P] Create `Registration.id`, `Registration.sessionIdentity`,
+- [X] T022 [P] Create `Registration.id`, `Registration.sessionIdentity`,
   `Registration.attendeeName`, `Registration.creationOrder`, and
   `Registration.concurrencyMetadata` as defined in
   `specs/001-technical-foundation/data-model.md` in `src/EventPass.Domain/`
-- [ ] T022 Create EF Core mappings for `Activity.Id`, `Activity.name`,
+- [X] T023 Create EF Core mappings for `Activity.Id`, `Activity.name`,
   `Activity.fixedDisplayContent`, `Session.activityIdentity`, `Session.weekday`,
   `Session.startTime`, `Session.capacityLimit`, `Registration.id`,
   `Registration.sessionIdentity`, `Registration.attendeeName`,
   `Registration.creationOrder`, and `Registration.concurrencyMetadata` as defined in
   `specs/001-technical-foundation/data-model.md` in
   `src/EventPass.Infrastructure/Persistence/`
-- [ ] T023 Create and apply the initial database migration in
+- [X] T024 Create and apply the initial database migration in
   `src/EventPass.Infrastructure/Persistence/Migrations/`
-- [ ] T024 Add fixed pilot initialization for 3 activities and 8 sessions without
+- [X] T025 Add fixed pilot initialization for 3 activities and 8 sessions without
   resetting existing registrations in
   `src/EventPass.Infrastructure/Persistence/`
-- [ ] T025 Add health and readiness configuration in `src/EventPass.Api/`
-- [ ] T026 Configure OpenAPI documentation in `src/EventPass.Api/Program.cs`
-- [ ] T027 Verify the solution builds with zero compiler and analyzer warnings and fails
+- [X] T026 Add health and readiness configuration in `src/EventPass.Api/`
+- [X] T027 Configure OpenAPI documentation in `src/EventPass.Api/Program.cs`
+- [X] T028 Verify the solution builds with zero compiler and analyzer warnings and fails
   on warnings in the solution build configuration
 
 **Checkpoint**: Foundation infrastructure, persistence, CPM, auditing, and warning gates
@@ -101,24 +101,24 @@ confirm no create/edit/delete registration UI or endpoint exists.
 
 ### Tests for User Story 1
 
-- [ ] T028 [P] [US1] Add contract tests for `/health` and `/api/catalogue` from
+- [X] T029 [P] [US1] Add contract tests for `/health` and `/api/catalogue` from
   `specs/001-technical-foundation/contracts/foundation.openapi.yaml` in
   `tests/EventPass.Api.IntegrationTests/`
-- [ ] T029 [P] [US1] Add an integration test proving API startup and health in
+- [X] T030 [P] [US1] Add an integration test proving API startup and health in
   `tests/EventPass.Api.IntegrationTests/`
-- [ ] T030 [P] [US1] Add a frontend shell test proving no registration mutation controls
+- [X] T031 [P] [US1] Add a frontend shell test proving no registration mutation controls
   appear in `src/EventPass.Web/src/`
 
 ### Implementation for User Story 1
 
-- [ ] T031 [US1] Implement API startup and health behavior in `src/EventPass.Api/`
-- [ ] T032 [US1] Implement the fixed catalogue read endpoint in
+- [X] T032 [US1] Implement API startup and health behavior in `src/EventPass.Api/`
+- [X] T033 [US1] Implement the fixed catalogue read endpoint in
   `src/EventPass.Api/Features/Catalogue/`
-- [ ] T033 [US1] Implement catalogue application logic in
+- [X] T034 [US1] Implement catalogue application logic in
   `src/EventPass.Application/`
-- [ ] T034 [US1] Create the frontend application shell and route host in
+- [X] T035 [US1] Create the frontend application shell and route host in
   `src/EventPass.Web/src/`
-- [ ] T035 [US1] Ensure the frontend shell performs no business-rule or shared-data
+- [X] T036 [US1] Ensure the frontend shell performs no business-rule or shared-data
   operations in `src/EventPass.Web/src/`
 
 **Checkpoint**: User Story 1 is independently runnable and testable.
@@ -135,30 +135,30 @@ registrations; normal restart preserves configured persistence; duplicate names 
 
 ### Tests for User Story 2
 
-- [ ] T036 [P] [US2] Add domain tests for fixed Activity and independent Session
+- [X] T037 [P] [US2] Add domain tests for fixed Activity and independent Session
   identities in `tests/EventPass.Domain.UnitTests/`
-- [ ] T037 [P] [US2] Add configured-persistence restart tests in
+- [X] T038 [P] [US2] Add configured-persistence restart tests in
   `tests/EventPass.Infrastructure.IntegrationTests/`
-- [ ] T038 [P] [US2] Add fresh-pilot initialization tests for 3 activities, 8 sessions,
+- [X] T039 [P] [US2] Add fresh-pilot initialization tests for 3 activities, 8 sessions,
   and empty registration lists in
   `tests/EventPass.Infrastructure.IntegrationTests/`
-- [ ] T039 [P] [US2] Add duplicate-attendee-name independent-record tests in
+- [X] T040 [P] [US2] Add duplicate-attendee-name independent-record tests in
   `tests/EventPass.Domain.UnitTests/`
 
 ### Implementation for User Story 2
 
-- [ ] T040 [US2] Implement fixed Activity and Session seed data for the 2/4/2 session
+- [X] T041 [US2] Implement fixed Activity and Session seed data for the 2/4/2 session
   distribution in `src/EventPass.Infrastructure/Persistence/`
-- [ ] T041 [US2] Implement Registration identity and capacity metadata in
+- [X] T042 [US2] Implement Registration identity and capacity metadata in
   `src/EventPass.Domain/`
-- [ ] T042 [US2] Implement repository methods that read shared state without user-specific
+- [X] T043 [US2] Implement repository methods that read shared state without user-specific
   copies in `src/EventPass.Infrastructure/Repositories/`
-- [ ] T043 [US2] Implement normal-start initialization that never resets, archives,
+- [X] T044 [US2] Implement normal-start initialization that never resets, archives,
   deletes, or rolls over state in
   `src/EventPass.Infrastructure/Persistence/`
-- [ ] T044 [US2] Add data-integrity checks that occupancy is the registration count,
+- [X] T045 [US2] Add data-integrity checks that occupancy is the registration count,
   never the count of unique names, in `src/EventPass.Domain/`
-- [ ] T045 [US2] Ensure the configured database authentication contains no stored SQL
+- [X] T046 [US2] Ensure the configured database authentication contains no stored SQL
   credentials and keeps the connection string in application settings in
   `src/EventPass.Api/appsettings.Development.json` at
   `ConnectionStrings/EventPassConnectionString`
@@ -177,25 +177,25 @@ specific failure, and public contracts match implementation.
 
 ### Tests for User Story 3
 
-- [ ] T046 [P] [US3] Add OpenAPI synchronization tests in
+- [X] T047 [P] [US3] Add OpenAPI synchronization tests in
   `tests/EventPass.Api.IntegrationTests/`
-- [ ] T047 [P] [US3] Add application unit tests for domain and service boundaries in
+- [X] T048 [P] [US3] Add application unit tests for domain and service boundaries in
   `tests/EventPass.Application.UnitTests/`
-- [ ] T048 [P] [US3] Add infrastructure integration tests for configured-persistence
+- [X] T049 [P] [US3] Add infrastructure integration tests for configured-persistence
   initialization and restart behavior in
   `tests/EventPass.Infrastructure.IntegrationTests/`
 
 ### Implementation for User Story 3
 
-- [ ] T049 [US3] Add repeatable build and test scripts at repository root
-- [ ] T050 [US3] Configure lint and formatting checks for API and frontend projects
-- [ ] T051 [US3] Add frontend type-check and test commands in
+- [X] T050 [US3] Add repeatable build and test scripts at repository root
+- [X] T051 [US3] Configure lint and formatting checks for API and frontend projects
+- [X] T052 [US3] Add frontend type-check and test commands in
   `src/EventPass.Web/package.json`
-- [ ] T052 [US3] Add API contract generation and synchronization verification in
+- [X] T053 [US3] Add API contract generation and synchronization verification in
   `src/EventPass.Api/`
-- [ ] T053 [US3] Add architecture checks preventing business logic and data access in
+- [X] T054 [US3] Add architecture checks preventing business logic and data access in
   `src/EventPass.Web/src/`
-- [ ] T054 [US3] Add a repository security command that confirms NuGet audit findings
+- [X] T055 [US3] Add a repository security command that confirms NuGet audit findings
   are Low or None and fails on Moderate, High, or Critical findings
 
 **Checkpoint**: All user stories are independently complete and verifiable.
@@ -206,21 +206,21 @@ specific failure, and public contracts match implementation.
 
 **Purpose**: Complete documentation and final quickstart validation.
 
-- [ ] T055 [P] Document CPM, `Directory.Packages.props`, and NuGet audit usage in
+- [X] T056 [P] Document CPM, `Directory.Packages.props`, and NuGet audit usage in
   `specs/001-technical-foundation/quickstart.md`
-- [ ] T056 Document configured-persistence setup and authentication prerequisites in
+- [X] T057 Document configured-persistence setup and authentication prerequisites in
   `specs/001-technical-foundation/quickstart.md`
-- [ ] T057 [P] Align the plan, data model, contracts, and tasks with the project
+- [X] T058 [P] Align the plan, data model, contracts, and tasks with the project
   constitution in `specs/001-technical-foundation/`
-- [ ] T058 [P] Add no-reset, no-history, and no-user-identity checks to foundation tests
+- [X] T059 [P] Add no-reset, no-history, and no-user-identity checks to foundation tests
   in `tests/`
-- [ ] T059 Run the complete Phase 0 quickstart in
+- [X] T060 Run the complete Phase 0 quickstart in
   `specs/001-technical-foundation/quickstart.md`
-- [ ] T060 Verify no required task implements registration creation, editing, deletion,
+- [X] T061 Verify no required task implements registration creation, editing, deletion,
   refresh, or catalogue mutation outside Phase 0
-- [ ] T061 [P] Run final solution build and confirm zero warnings and Low-or-None NuGet
+- [X] T062 [P] Run final solution build and confirm zero warnings and Low-or-None NuGet
   security audit results
-- [ ] T062 [P] Scan source, project files, migrations, tests, and documentation examples
+- [X] T063 [P] Scan source, project files, migrations, tests, and documentation examples
   for hardcoded database connection strings or secrets; verify all resolved values come
   from application settings or development/host secret configuration and that the
   database value is read from `ConnectionStrings/EventPassConnectionString`
@@ -239,12 +239,12 @@ specific failure, and public contracts match implementation.
 ## Parallel Opportunities
 
 - T007-T009 and T011-T012 can run in parallel after project structure exists.
-- T019-T021 domain entities can run in parallel.
-- T028-T030 US1 tests can run in parallel.
-- T036-T039 US2 tests can run in parallel.
-- T046-T048 US3 tests can run in parallel.
-- T055, T057-T058, T061-T062 are parallelizable polish checks where dependencies allow.
-- T056 follows T055 because both update `quickstart.md`.
+- T020-T022 domain entities can run in parallel.
+- T029-T031 US1 tests can run in parallel.
+- T037-T040 US2 tests can run in parallel.
+- T047-T049 US3 tests can run in parallel.
+- T056, T058-T059, T062-T063 are parallelizable polish checks where dependencies allow.
+- T057 follows T056 because both update `quickstart.md`.
 
 ## Implementation Strategy
 
