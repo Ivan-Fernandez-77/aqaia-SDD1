@@ -1,0 +1,258 @@
+# Tasks: Technical Foundation
+
+**Input**: Design documents from `/specs/001-technical-foundation/`
+
+**Prerequisites**: plan.md, spec.md, research.md, data-model.md, contracts/,
+quickstart.md
+
+**Organization**: Tasks are grouped by user story to enable independent implementation
+and testing of each story.
+
+## Phase 1: Setup (Shared Infrastructure)
+
+**Purpose**: Initialize the solution, projects, package management, persistence, and
+quality tooling.
+
+- [ ] T001 Create the solution and project folders under `src/` and `tests/` per
+  `specs/001-technical-foundation/plan.md`
+- [ ] T002 Create the ASP.NET Core Web API project in `src/EventPass.Api/`
+- [ ] T003 Create the application project in `src/EventPass.Application/`
+- [ ] T004 Create the domain project in `src/EventPass.Domain/`
+- [ ] T005 Create the infrastructure project in `src/EventPass.Infrastructure/`
+- [ ] T006 Create the React 19, TypeScript, and Bootstrap frontend project in
+  `src/EventPass.Web/`
+- [ ] T007 [P] Add project references for API, application, domain, and infrastructure
+  boundaries in `src/`
+- [ ] T008 Create root `Directory.Packages.props` with centrally managed NuGet package
+  versions and no per-project versions
+- [ ] T009 [P] Configure solution build settings to treat compiler and analyzer warnings
+  as errors in the solution and project configuration
+- [ ] T010 [P] Configure NuGet auditing in the solution and repository build scripts so
+  Moderate, High, and Critical findings fail the build
+- [ ] T011 [P] Configure build, formatting, lint, type-check, and test scripts at
+  repository root
+- [ ] T012 [P] Create API, application, domain, infrastructure, and frontend test project
+  directories in `tests/`
+- [ ] T013 Configure SQL Server LocalDB on localhost and Windows Authentication using
+  the connection string in `src/EventPass.Api/appsettings.Development.json`; verify
+  no database connection string or secret is hardcoded in source code
+
+---
+
+## Phase 2: Foundational (Blocking Prerequisites)
+
+**Purpose**: Establish shared architecture and durable persistence before user-story work.
+
+**CRITICAL**: No user-story work can begin until this phase is complete.
+
+- [ ] T014 Add centrally managed Entity Framework Core and SQL Server provider packages
+  through `Directory.Packages.props` and package references in
+  `src/EventPass.Infrastructure/EventPass.Infrastructure.csproj`
+- [ ] T015 Configure Dependency Injection and application startup in
+  `src/EventPass.Api/Program.cs`
+- [ ] T016 Create the EF Core database context in
+  `src/EventPass.Infrastructure/Persistence/EventPassDbContext.cs`
+- [ ] T017 Add repository abstractions in
+  `src/EventPass.Application/Abstractions/`
+- [ ] T018 Add the SQL Server LocalDB repository implementation in
+  `src/EventPass.Infrastructure/Repositories/`
+- [ ] T019 [P] Create the Activity entity with stable identity and fixed display fields
+  from `specs/001-technical-foundation/data-model.md` in `src/EventPass.Domain/`
+- [ ] T020 [P] Create the Session entity with `Session.activityIdentity`,
+  `Session.weekday`, `Session.startTime`, and `Session.capacityLimit` as defined in
+  `specs/001-technical-foundation/data-model.md` in `src/EventPass.Domain/`
+- [ ] T021 [P] Create the Registration entity with `Registration.id`,
+  `Registration.sessionIdentity`, `Registration.attendeeName`, creation-order metadata,
+  and concurrency metadata as defined in
+  `specs/001-technical-foundation/data-model.md` in `src/EventPass.Domain/`
+- [ ] T022 Create EF Core mappings for Activity, Session, and Registration in
+  `src/EventPass.Infrastructure/Persistence/`
+- [ ] T023 Create and apply the initial database migration in
+  `src/EventPass.Infrastructure/Persistence/Migrations/`
+- [ ] T024 Add fixed pilot initialization for 3 activities and 8 sessions without
+  resetting existing registrations in
+  `src/EventPass.Infrastructure/Persistence/`
+- [ ] T025 Add health and readiness configuration in `src/EventPass.Api/`
+- [ ] T026 Configure OpenAPI documentation in `src/EventPass.Api/Program.cs`
+- [ ] T027 Verify the solution builds with zero compiler and analyzer warnings and fails
+  on warnings in the solution build configuration
+- [ ] T028 Verify NuGet security audit reports no Moderate, High, or Critical findings
+  using the centrally managed dependencies
+
+**Checkpoint**: Foundation infrastructure, persistence, CPM, auditing, and warning gates
+are ready.
+
+---
+
+## Phase 3: User Story 1 - Start the Minimum Application Foundation (Priority: P1)
+
+**Goal**: Provide runnable API and frontend entry points with no registration workflows.
+
+**Independent Test**: Start both projects, confirm health and shell availability, and
+confirm no create/edit/delete registration UI or endpoint exists.
+
+### Tests for User Story 1
+
+- [ ] T029 [P] [US1] Add contract tests for `/health` and `/api/catalogue` from
+  `specs/001-technical-foundation/contracts/foundation.openapi.yaml` in
+  `tests/EventPass.Api.IntegrationTests/`
+- [ ] T030 [P] [US1] Add an integration test proving API startup and health in
+  `tests/EventPass.Api.IntegrationTests/`
+- [ ] T031 [P] [US1] Add a frontend shell test proving no registration mutation controls
+  appear in `src/EventPass.Web/src/`
+
+### Implementation for User Story 1
+
+- [ ] T032 [US1] Implement API startup and health behavior in `src/EventPass.Api/`
+- [ ] T033 [US1] Implement the fixed catalogue read endpoint in
+  `src/EventPass.Api/Features/Catalogue/`
+- [ ] T034 [US1] Implement catalogue application logic in
+  `src/EventPass.Application/`
+- [ ] T035 [US1] Create the frontend application shell and route host in
+  `src/EventPass.Web/src/`
+- [ ] T036 [US1] Ensure the frontend shell performs no business-rule or shared-data
+  operations in `src/EventPass.Web/src/`
+
+**Checkpoint**: User Story 1 is independently runnable and testable.
+
+---
+
+## Phase 4: User Story 2 - Prepare the Fixed Shared Domain (Priority: P2)
+
+**Goal**: Persist exactly three activities and eight independent sessions with shared
+registration state and empty fresh-pilot lists.
+
+**Independent Test**: Fresh initialization returns 3 activities and 8 sessions with 0
+registrations; normal restart preserves LocalDB state; duplicate names remain separate.
+
+### Tests for User Story 2
+
+- [ ] T037 [P] [US2] Add domain tests for fixed Activity and independent Session
+  identities in `tests/EventPass.Domain.UnitTests/`
+- [ ] T038 [P] [US2] Add SQL Server LocalDB restart-persistence tests in
+  `tests/EventPass.Infrastructure.IntegrationTests/`
+- [ ] T039 [P] [US2] Add fresh-pilot initialization tests for 3 activities, 8 sessions,
+  and empty registration lists in
+  `tests/EventPass.Infrastructure.IntegrationTests/`
+- [ ] T040 [P] [US2] Add duplicate-attendee-name independent-record tests in
+  `tests/EventPass.Domain.UnitTests/`
+
+### Implementation for User Story 2
+
+- [ ] T041 [US2] Implement fixed Activity and Session seed data for the 2/4/2 session
+  distribution in `src/EventPass.Infrastructure/Persistence/`
+- [ ] T042 [US2] Implement Registration identity and capacity metadata in
+  `src/EventPass.Domain/`
+- [ ] T043 [US2] Implement repository methods that read shared state without user-specific
+  copies in `src/EventPass.Infrastructure/Repositories/`
+- [ ] T044 [US2] Implement normal-start initialization that never resets, archives,
+  deletes, or rolls over state in
+  `src/EventPass.Infrastructure/Persistence/`
+- [ ] T045 [US2] Add data-integrity checks that occupancy is the registration count,
+  never the count of unique names, in `src/EventPass.Domain/`
+- [ ] T046 [US2] Ensure SQL Server LocalDB Windows Authentication configuration contains
+  no stored SQL credentials and keeps the connection string in application settings in
+  `src/EventPass.Api/appsettings.Development.json`
+
+**Checkpoint**: User Story 2 persists the fixed shared domain independently.
+
+---
+
+## Phase 5: User Story 3 - Establish Safe Engineering Checks (Priority: P3)
+
+**Goal**: Provide repeatable build, type-check, lint, test, NuGet audit, and contract
+checks that meet the zero-warning gate.
+
+**Independent Test**: Run all repository quality commands; each reports success or a
+specific failure, and public contracts match implementation.
+
+### Tests for User Story 3
+
+- [ ] T047 [P] [US3] Add OpenAPI synchronization tests in
+  `tests/EventPass.Api.IntegrationTests/`
+- [ ] T048 [P] [US3] Add application unit tests for domain and service boundaries in
+  `tests/EventPass.Application.UnitTests/`
+- [ ] T049 [P] [US3] Add infrastructure integration tests for LocalDB initialization
+  and restart behavior in
+  `tests/EventPass.Infrastructure.IntegrationTests/`
+
+### Implementation for User Story 3
+
+- [ ] T050 [US3] Add repeatable build and test scripts at repository root
+- [ ] T051 [US3] Configure lint and formatting checks for API and frontend projects
+- [ ] T052 [US3] Add frontend type-check and test commands in
+  `src/EventPass.Web/package.json`
+- [ ] T053 [US3] Add API contract generation and synchronization verification in
+  `src/EventPass.Api/`
+- [ ] T054 [US3] Add architecture checks preventing business logic and data access in
+  `src/EventPass.Web/src/`
+- [ ] T055 [US3] Add a repository quality command that confirms zero compilation warnings
+  and fails on any warning
+- [ ] T056 [US3] Add a repository security command that confirms NuGet audit findings
+  are Low or None and fails on Moderate, High, or Critical findings
+
+**Checkpoint**: All user stories are independently complete and verifiable.
+
+---
+
+## Phase 6: Polish & Cross-Cutting Concerns
+
+**Purpose**: Complete documentation and final quickstart validation.
+
+- [ ] T057 [P] Document CPM, `Directory.Packages.props`, and NuGet audit usage in
+  `specs/001-technical-foundation/quickstart.md`
+- [ ] T058 [P] Document LocalDB setup and Windows Authentication prerequisites in
+  `specs/001-technical-foundation/quickstart.md`
+- [ ] T059 [P] Align the plan, data model, contracts, and tasks with the project
+  constitution in `specs/001-technical-foundation/`
+- [ ] T060 [P] Add no-reset, no-history, and no-user-identity checks to foundation tests
+  in `tests/`
+- [ ] T061 Run the complete Phase 0 quickstart in
+  `specs/001-technical-foundation/quickstart.md`
+- [ ] T062 Verify no required task implements registration creation, editing, deletion,
+  refresh, or catalogue mutation outside Phase 0
+- [ ] T063 [P] Run final solution build and confirm zero warnings and Low-or-None NuGet
+  security audit results
+- [ ] T064 [P] Scan source, project files, migrations, tests, and documentation examples
+  for hardcoded database connection strings or secrets; verify all resolved values come
+  from application settings or development/host secret configuration
+
+---
+
+## Dependencies & Execution Order
+
+- **Phase 1**: No dependencies.
+- **Phase 2**: Depends on Phase 1 and blocks all user stories.
+- **Phase 3 US1**: Depends on Phase 2; independent of US2 and US3.
+- **Phase 4 US2**: Depends on Phase 2; independent of US1 and US3.
+- **Phase 5 US3**: Depends on Phase 2; verifies the shared foundation.
+- **Phase 6**: Depends on all selected user-story phases.
+
+## Parallel Opportunities
+
+- T007-T012 can run in parallel after project structure exists.
+- T019-T021 domain entities can run in parallel.
+- T029-T031 US1 tests can run in parallel.
+- T037-T040 US2 tests can run in parallel.
+- T047-T049 US3 tests can run in parallel.
+- T057-T060 and T063 are parallelizable polish checks where dependencies allow.
+
+## Implementation Strategy
+
+### MVP First
+
+1. Complete Setup and Foundational phases.
+2. Complete US1 and verify the runnable API shell and frontend shell.
+3. Stop and validate US1 before implementing later stories.
+
+### Incremental Delivery
+
+1. Add US2 and verify fixed shared LocalDB persistence.
+2. Add US3 and verify repeatable quality, audit, and zero-warning checks.
+3. Complete polish and quickstart validation.
+
+## Notes
+
+- [P] tasks are parallelizable only when they do not depend on incomplete tasks.
+- [US1], [US2], and [US3] map tasks to specification user stories.
+- Every task includes an exact file or directory path.

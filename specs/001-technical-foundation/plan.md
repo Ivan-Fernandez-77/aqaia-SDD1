@@ -38,6 +38,11 @@ until every warning is resolved or explicitly removed by the project configurati
 **Storage**: SQL Server LocalDB on localhost, accessed through Windows Authentication
 and Entity Framework Core with the repository pattern
 
+**Configuration and Secrets**: Database connection strings and all secrets MUST be
+externalized. They MUST be read from application settings and the development/host
+secret configuration; no connection string or secret MAY be hardcoded in source code,
+project files, migrations, tests, documentation examples, or generated output.
+
 **Testing**: ASP.NET test infrastructure with unit and integration tests; React/Vitest
 or project-selected TypeScript test infrastructure; build, type-check, and lint checks
 

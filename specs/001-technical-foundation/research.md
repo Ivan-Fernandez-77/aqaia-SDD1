@@ -67,3 +67,13 @@
 - **Rationale:** This makes warning-free compilation an explicit merge and acceptance gate.
 - **Alternatives considered:** Allowing warnings with a backlog or ignoring selected
   warnings; neither satisfies the requested zero-warning requirement.
+
+## Decision: Externalized database and secret configuration
+
+- **Decision:** Keep database connection strings and all secrets outside source code
+  and project files, using application settings plus development/host secret
+  configuration.
+- **Rationale:** This prevents credentials and environment-specific connection details
+  from being committed or embedded while preserving Windows Authentication for LocalDB.
+- **Alternatives considered:** Hardcoded environment-specific values or checked-in
+  secrets; both are rejected.

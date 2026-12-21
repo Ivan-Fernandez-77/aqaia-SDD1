@@ -7,6 +7,8 @@
 - SQL Server LocalDB available on localhost
 - Windows Authentication enabled for the development and test environment
 - A SQL Server LocalDB connection string in the development environment
+- Database connection strings and all secrets are supplied through application settings
+  or development/host secret configuration, never by source-code literals
 
 ## Start and Validate the Foundation
 
