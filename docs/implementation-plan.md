@@ -10,8 +10,9 @@ fixed content and UI reference.
 
 ### Phase 0: Project and Technical Foundation
 
-**Objective:** Establish the minimum ASP.NET Core, React, SQL Server, test, and
-development foundation needed by later vertical slices.
+**Objective:** Establish the minimum ASP.NET Core, React, SQL Server LocalDB on
+localhost with Windows Authentication, test, and development foundation needed by
+later vertical slices.
 
 **User/business value:** Provides a deployable technical baseline and a shared domain
 model for the fixed catalogue and registration data.
@@ -228,8 +229,8 @@ independent of the remaining mutation workflows.
    implementation must not invent a stricter business rule.
 4. Pilot data preparation, initial empty state responsibility, and planned maintenance
    windows are outside the application and require an operational decision.
-5. The requirements refer to no implementation-specific browser persistence technology;
-   persistence remains an implementation choice constrained by shared, durable state.
+5. The project uses SQL Server LocalDB on localhost with Windows Authentication;
+   no browser, file, or service-account persistence is approved for this implementation.
 6. NFR-016-017 describe continuous pilot availability without an operating schedule;
    planned-maintenance and outside-control definitions require customer confirmation.
 

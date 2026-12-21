@@ -29,7 +29,8 @@ Include six core principles:
 Technology stack:
 - Frontend: React 19, TypeScript, Bootstrap.
 - Backend: ASP.NET Core Web API (.NET 10).
-- Persistence: Repository pattern, Entity Framework Core, SQL Server.
+- Persistence: Repository pattern, Entity Framework Core, SQL Server LocalDB
+  on localhost, with Windows Authentication.
 
 Development standards:
 - Feature-based folder structure within architectural boundaries.

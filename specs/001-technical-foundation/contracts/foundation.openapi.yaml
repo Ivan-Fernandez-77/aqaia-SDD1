@@ -1,0 +1,87 @@
+openapi: 3.1.0
+info:
+  title: EventPass Foundation API
+  version: 1.0.0
+  description: Phase 0 foundation contracts only.
+paths:
+  /health:
+    get:
+      summary: Report API health
+      operationId: getHealth
+      responses:
+        "200":
+          description: The API is healthy.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /api/catalogue:
+    get:
+      summary: Read the fixed foundation catalogue
+      operationId: getFoundationCatalogue
+      responses:
+        "200":
+          description: The fixed three activities and eight sessions.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FoundationCatalogue"
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      required:
+        - status
+      properties:
+        status:
+          type: string
+          enum:
+            - Healthy
+    FoundationCatalogue:
+      type: object
+      required:
+        - activities
+      properties:
+        activities:
+          type: array
+          minItems: 3
+          maxItems: 3
+          items:
+            $ref: "#/components/schemas/FoundationActivity"
+    FoundationActivity:
+      type: object
+      required:
+        - id
+        - name
+        - sessions
+      properties:
+        id:
+          type: string
+          enum:
+            - yoga
+            - english
+            - tech
+        name:
+          type: string
+        sessions:
+          type: array
+          items:
+            $ref: "#/components/schemas/FoundationSession"
+    FoundationSession:
+      type: object
+      required:
+        - id
+        - weekday
+        - startTime
+        - capacity
+      properties:
+        id:
+          type: string
+        weekday:
+          type: string
+        startTime:
+          type: string
+          pattern: "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+        capacity:
+          type: integer
+          const: 10
