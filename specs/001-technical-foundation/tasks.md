@@ -34,7 +34,8 @@ quality tooling.
 - [ ] T012 [P] Create API, application, domain, infrastructure, and frontend test project
   directories in `tests/`
 - [ ] T013 Configure SQL Server LocalDB on localhost and Windows Authentication using
-  the connection string in `src/EventPass.Api/appsettings.Development.json`; verify
+  `ConnectionStrings/EventPassConnectionString` in
+  `src/EventPass.Api/appsettings.Development.json`; verify
   no database connection string or secret is hardcoded in source code
 
 ---
@@ -56,7 +57,8 @@ quality tooling.
   `src/EventPass.Application/Abstractions/`
 - [ ] T018 Add the SQL Server LocalDB repository implementation in
   `src/EventPass.Infrastructure/Repositories/`
-- [ ] T019 [P] Create the Activity entity with stable identity and fixed display fields
+- [ ] T019 [P] Create `Activity.Id`, `Activity.name`, and
+  `Activity.fixedDisplayContent` as defined
   from `specs/001-technical-foundation/data-model.md` in `src/EventPass.Domain/`
 - [ ] T020 [P] Create the Session entity with `Session.activityIdentity`,
   `Session.weekday`, `Session.startTime`, and `Session.capacityLimit` as defined in
@@ -65,7 +67,11 @@ quality tooling.
   `Registration.sessionIdentity`, `Registration.attendeeName`, creation-order metadata,
   and concurrency metadata as defined in
   `specs/001-technical-foundation/data-model.md` in `src/EventPass.Domain/`
-- [ ] T022 Create EF Core mappings for Activity, Session, and Registration in
+- [ ] T022 Create EF Core mappings for `Activity.Id`, `Activity.name`,
+  `Activity.fixedDisplayContent`, `Session.activityIdentity`, `Session.weekday`,
+  `Session.startTime`, `Session.capacityLimit`, `Registration.id`,
+  `Registration.sessionIdentity`, `Registration.attendeeName`,
+  `Registration.creationOrder`, and `Registration.concurrencyMetadata` in
   `src/EventPass.Infrastructure/Persistence/`
 - [ ] T023 Create and apply the initial database migration in
   `src/EventPass.Infrastructure/Persistence/Migrations/`
@@ -76,9 +82,6 @@ quality tooling.
 - [ ] T026 Configure OpenAPI documentation in `src/EventPass.Api/Program.cs`
 - [ ] T027 Verify the solution builds with zero compiler and analyzer warnings and fails
   on warnings in the solution build configuration
-- [ ] T028 Verify NuGet security audit reports no Moderate, High, or Critical findings
-  using the centrally managed dependencies
-
 **Checkpoint**: Foundation infrastructure, persistence, CPM, auditing, and warning gates
 are ready.
 
@@ -93,24 +96,24 @@ confirm no create/edit/delete registration UI or endpoint exists.
 
 ### Tests for User Story 1
 
-- [ ] T029 [P] [US1] Add contract tests for `/health` and `/api/catalogue` from
+- [ ] T028 [P] [US1] Add contract tests for `/health` and `/api/catalogue` from
   `specs/001-technical-foundation/contracts/foundation.openapi.yaml` in
   `tests/EventPass.Api.IntegrationTests/`
-- [ ] T030 [P] [US1] Add an integration test proving API startup and health in
+- [ ] T029 [P] [US1] Add an integration test proving API startup and health in
   `tests/EventPass.Api.IntegrationTests/`
-- [ ] T031 [P] [US1] Add a frontend shell test proving no registration mutation controls
+- [ ] T030 [P] [US1] Add a frontend shell test proving no registration mutation controls
   appear in `src/EventPass.Web/src/`
 
 ### Implementation for User Story 1
 
-- [ ] T032 [US1] Implement API startup and health behavior in `src/EventPass.Api/`
-- [ ] T033 [US1] Implement the fixed catalogue read endpoint in
+- [ ] T031 [US1] Implement API startup and health behavior in `src/EventPass.Api/`
+- [ ] T032 [US1] Implement the fixed catalogue read endpoint in
   `src/EventPass.Api/Features/Catalogue/`
-- [ ] T034 [US1] Implement catalogue application logic in
+- [ ] T033 [US1] Implement catalogue application logic in
   `src/EventPass.Application/`
-- [ ] T035 [US1] Create the frontend application shell and route host in
+- [ ] T034 [US1] Create the frontend application shell and route host in
   `src/EventPass.Web/src/`
-- [ ] T036 [US1] Ensure the frontend shell performs no business-rule or shared-data
+- [ ] T035 [US1] Ensure the frontend shell performs no business-rule or shared-data
   operations in `src/EventPass.Web/src/`
 
 **Checkpoint**: User Story 1 is independently runnable and testable.
@@ -127,32 +130,33 @@ registrations; normal restart preserves LocalDB state; duplicate names remain se
 
 ### Tests for User Story 2
 
-- [ ] T037 [P] [US2] Add domain tests for fixed Activity and independent Session
+- [ ] T036 [P] [US2] Add domain tests for fixed Activity and independent Session
   identities in `tests/EventPass.Domain.UnitTests/`
-- [ ] T038 [P] [US2] Add SQL Server LocalDB restart-persistence tests in
+- [ ] T037 [P] [US2] Add SQL Server LocalDB restart-persistence tests in
   `tests/EventPass.Infrastructure.IntegrationTests/`
-- [ ] T039 [P] [US2] Add fresh-pilot initialization tests for 3 activities, 8 sessions,
+- [ ] T038 [P] [US2] Add fresh-pilot initialization tests for 3 activities, 8 sessions,
   and empty registration lists in
   `tests/EventPass.Infrastructure.IntegrationTests/`
-- [ ] T040 [P] [US2] Add duplicate-attendee-name independent-record tests in
+- [ ] T039 [P] [US2] Add duplicate-attendee-name independent-record tests in
   `tests/EventPass.Domain.UnitTests/`
 
 ### Implementation for User Story 2
 
-- [ ] T041 [US2] Implement fixed Activity and Session seed data for the 2/4/2 session
+- [ ] T040 [US2] Implement fixed Activity and Session seed data for the 2/4/2 session
   distribution in `src/EventPass.Infrastructure/Persistence/`
-- [ ] T042 [US2] Implement Registration identity and capacity metadata in
+- [ ] T041 [US2] Implement Registration identity and capacity metadata in
   `src/EventPass.Domain/`
-- [ ] T043 [US2] Implement repository methods that read shared state without user-specific
+- [ ] T042 [US2] Implement repository methods that read shared state without user-specific
   copies in `src/EventPass.Infrastructure/Repositories/`
-- [ ] T044 [US2] Implement normal-start initialization that never resets, archives,
+- [ ] T043 [US2] Implement normal-start initialization that never resets, archives,
   deletes, or rolls over state in
   `src/EventPass.Infrastructure/Persistence/`
-- [ ] T045 [US2] Add data-integrity checks that occupancy is the registration count,
+- [ ] T044 [US2] Add data-integrity checks that occupancy is the registration count,
   never the count of unique names, in `src/EventPass.Domain/`
-- [ ] T046 [US2] Ensure SQL Server LocalDB Windows Authentication configuration contains
+- [ ] T045 [US2] Ensure SQL Server LocalDB Windows Authentication configuration contains
   no stored SQL credentials and keeps the connection string in application settings in
-  `src/EventPass.Api/appsettings.Development.json`
+  `src/EventPass.Api/appsettings.Development.json` at
+  `ConnectionStrings/EventPassConnectionString`
 
 **Checkpoint**: User Story 2 persists the fixed shared domain independently.
 
@@ -168,27 +172,25 @@ specific failure, and public contracts match implementation.
 
 ### Tests for User Story 3
 
-- [ ] T047 [P] [US3] Add OpenAPI synchronization tests in
+- [ ] T046 [P] [US3] Add OpenAPI synchronization tests in
   `tests/EventPass.Api.IntegrationTests/`
-- [ ] T048 [P] [US3] Add application unit tests for domain and service boundaries in
+- [ ] T047 [P] [US3] Add application unit tests for domain and service boundaries in
   `tests/EventPass.Application.UnitTests/`
-- [ ] T049 [P] [US3] Add infrastructure integration tests for LocalDB initialization
+- [ ] T048 [P] [US3] Add infrastructure integration tests for LocalDB initialization
   and restart behavior in
   `tests/EventPass.Infrastructure.IntegrationTests/`
 
 ### Implementation for User Story 3
 
-- [ ] T050 [US3] Add repeatable build and test scripts at repository root
-- [ ] T051 [US3] Configure lint and formatting checks for API and frontend projects
-- [ ] T052 [US3] Add frontend type-check and test commands in
+- [ ] T049 [US3] Add repeatable build and test scripts at repository root
+- [ ] T050 [US3] Configure lint and formatting checks for API and frontend projects
+- [ ] T051 [US3] Add frontend type-check and test commands in
   `src/EventPass.Web/package.json`
-- [ ] T053 [US3] Add API contract generation and synchronization verification in
+- [ ] T052 [US3] Add API contract generation and synchronization verification in
   `src/EventPass.Api/`
-- [ ] T054 [US3] Add architecture checks preventing business logic and data access in
+- [ ] T053 [US3] Add architecture checks preventing business logic and data access in
   `src/EventPass.Web/src/`
-- [ ] T055 [US3] Add a repository quality command that confirms zero compilation warnings
-  and fails on any warning
-- [ ] T056 [US3] Add a repository security command that confirms NuGet audit findings
+- [ ] T054 [US3] Add a repository security command that confirms NuGet audit findings
   are Low or None and fails on Moderate, High, or Critical findings
 
 **Checkpoint**: All user stories are independently complete and verifiable.
@@ -199,23 +201,24 @@ specific failure, and public contracts match implementation.
 
 **Purpose**: Complete documentation and final quickstart validation.
 
-- [ ] T057 [P] Document CPM, `Directory.Packages.props`, and NuGet audit usage in
+- [ ] T055 [P] Document CPM, `Directory.Packages.props`, and NuGet audit usage in
   `specs/001-technical-foundation/quickstart.md`
-- [ ] T058 [P] Document LocalDB setup and Windows Authentication prerequisites in
+- [ ] T056 [P] Document LocalDB setup and Windows Authentication prerequisites in
   `specs/001-technical-foundation/quickstart.md`
-- [ ] T059 [P] Align the plan, data model, contracts, and tasks with the project
+- [ ] T057 [P] Align the plan, data model, contracts, and tasks with the project
   constitution in `specs/001-technical-foundation/`
-- [ ] T060 [P] Add no-reset, no-history, and no-user-identity checks to foundation tests
+- [ ] T058 [P] Add no-reset, no-history, and no-user-identity checks to foundation tests
   in `tests/`
-- [ ] T061 Run the complete Phase 0 quickstart in
+- [ ] T059 Run the complete Phase 0 quickstart in
   `specs/001-technical-foundation/quickstart.md`
-- [ ] T062 Verify no required task implements registration creation, editing, deletion,
+- [ ] T060 Verify no required task implements registration creation, editing, deletion,
   refresh, or catalogue mutation outside Phase 0
-- [ ] T063 [P] Run final solution build and confirm zero warnings and Low-or-None NuGet
+- [ ] T061 [P] Run final solution build and confirm zero warnings and Low-or-None NuGet
   security audit results
-- [ ] T064 [P] Scan source, project files, migrations, tests, and documentation examples
+- [ ] T062 [P] Scan source, project files, migrations, tests, and documentation examples
   for hardcoded database connection strings or secrets; verify all resolved values come
-  from application settings or development/host secret configuration
+  from application settings or development/host secret configuration and that the
+  database value is read from `ConnectionStrings/EventPassConnectionString`
 
 ---
 
@@ -232,10 +235,10 @@ specific failure, and public contracts match implementation.
 
 - T007-T012 can run in parallel after project structure exists.
 - T019-T021 domain entities can run in parallel.
-- T029-T031 US1 tests can run in parallel.
-- T037-T040 US2 tests can run in parallel.
-- T047-T049 US3 tests can run in parallel.
-- T057-T060 and T063 are parallelizable polish checks where dependencies allow.
+- T028-T030 US1 tests can run in parallel.
+- T036-T039 US2 tests can run in parallel.
+- T046-T048 US3 tests can run in parallel.
+- T055-T058 and T061-T062 are parallelizable polish checks where dependencies allow.
 
 ## Implementation Strategy
 

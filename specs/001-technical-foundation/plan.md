@@ -42,6 +42,8 @@ and Entity Framework Core with the repository pattern
 externalized. They MUST be read from application settings and the development/host
 secret configuration; no connection string or secret MAY be hardcoded in source code,
 project files, migrations, tests, documentation examples, or generated output.
+The database connection string MUST use the settings path
+`ConnectionStrings/EventPassConnectionString` and MUST NOT be committed or hardcoded.
 
 **Testing**: ASP.NET test infrastructure with unit and integration tests; React/Vitest
 or project-selected TypeScript test infrastructure; build, type-check, and lint checks

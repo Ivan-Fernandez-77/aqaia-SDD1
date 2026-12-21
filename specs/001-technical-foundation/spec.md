@@ -98,29 +98,44 @@ baseline and verify that passing results are reproducible.
 
 ### Functional Requirements
 
-- **FR-001**: The foundation MUST model exactly the fixed three-activity and
-  eight-session catalogue with one independent session registration list per session.
-- **FR-002**: Fresh pilot initialization MUST create zero registrations in every session.
-- **FR-003**: The foundation MUST NOT reset, archive, delete, or roll over registrations
-  automatically.
-- **FR-004**: The foundation MUST persist shared registration state so it survives normal
-  application-component restarts and is not copied per user.
-- **FR-004A**: The foundation MUST use SQL Server LocalDB on localhost with Windows
-  Authentication for persistence.
-- **FR-005**: Every registration MUST be an independent record, even if attendee names
+- **FR-004**: The foundation MUST treat every activity, weekday, and start-time
+  combination as an independent session with its own registration list.
+- **FR-005**: Fresh pilot initialization MUST create zero registrations in every session.
+- **FR-006A**: The foundation MUST NOT automatically reset registrations.
+- **FR-006B**: The foundation MUST NOT automatically archive registrations.
+- **FR-006C**: The foundation MUST NOT automatically delete registrations.
+- **FR-006D**: The foundation MUST NOT automatically roll over registrations.
+- **FR-016B**: Every registration MUST be an independent record, even if attendee names
   are identical.
-- **FR-006**: The foundation MUST support one occupied place for every current
-  registration and a maximum of ten places per session for later functional slices.
-- **FR-007**: The foundation MUST expose distinct application entry points whose
-  responsibilities preserve presentation-only interface behavior and authoritative
-  business/data operations outside the interface.
-- **FR-008**: Public foundation operations MUST have synchronized contract documentation.
-- **FR-009**: The foundation MUST provide unit and integration test infrastructure
-  covering the domain model, persistence behavior, and public contracts.
-- **FR-010**: The foundation MUST enforce no automatic user, role, activity, or
-  registration-history behavior in Phase 0.
-- **FR-011**: The foundation MUST provide build, type-check, lint, and test commands
-  that report reproducible pass or failure results.
+- **FR-017**: Each current registration MUST count as exactly one occupied place.
+- **FR-029**: The foundation MUST expose shared booking state without user-specific
+  booking copies.
+- **FR-031A**: Successful creation MUST persist state that every subsequent read returns.
+- **FR-031B**: Successful update MUST persist state that every subsequent read returns.
+- **FR-031C**: Successful deletion MUST persist state that every subsequent read returns.
+- **FR-042A**: Confirmed registration state MUST remain until explicitly deleted.
+- **FR-042B**: Confirmed registration state MUST survive browser closure and normal
+  application-component restarts.
+- **NFR-008**: The foundation MUST support 10 registrations for each of eight sessions.
+- **NFR-010**: Foundation persistence MUST preserve capacity and data-integrity boundaries.
+- **NFR-011**: Failed foundation operations MUST NOT be reported as successful or leave
+  a partially applied registration change.
+- **NFR-012**: Saved registration values MUST NOT be overwritten by a conflicting edit
+  without an explicit save based on the current value.
+- **NFR-013**: The foundation MUST retain only current state and MUST NOT provide change
+  history, historical versions, or deleted-registration restoration.
+- **SEC-004**: Registrations MUST NOT be associated with individual user accounts or identities.
+- **SEC-005**: The foundation MUST NOT store operation-user identity or provide functional
+  change history.
+- **SEC-007**: Attendee name MUST be the only personal data stored by later registration
+  workflows, while internal metadata may identify and safely persist each record.
+- **P0-FR-001**: All NuGet dependencies MUST use Central Package Management from the
+  solution-root `Directory.Packages.props`, with package references not repeating versions.
+- **P0-FR-002**: NuGet security audits MUST contain no Moderate, High, or Critical
+  findings; only Low or None severity findings are acceptable.
+- **P0-FR-003**: The solution MUST compile with zero compiler and analyzer warnings.
+- **P0-FR-004**: Database connection strings and all secrets MUST come from application
+  settings or development/host secret configuration, never source or project literals.
 
 *Traceability to the approved roadmap and baseline:* FR-004, FR-005, FR-006A-006D,
 FR-016B, FR-017, FR-029, FR-031A-031C, FR-042A-042B, NFR-008, NFR-010-013,
@@ -153,6 +168,10 @@ SEC-004-005, and SEC-007.
   with no known mismatch.
 - **SC-006**: A maintainer can run all prescribed foundation quality checks from the
   repository and receive a clear pass or failure result.
+- **SC-007**: A final solution build reports zero compiler and analyzer warnings.
+- **SC-008**: A NuGet audit reports only Low or None severity findings.
+- **SC-009**: A scan of source, project files, migrations, tests, and examples finds no
+  hardcoded database connection strings or secrets.
 
 ## Assumptions
 

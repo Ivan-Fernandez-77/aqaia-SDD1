@@ -9,6 +9,8 @@
 - A SQL Server LocalDB connection string in the development environment
 - Database connection strings and all secrets are supplied through application settings
   or development/host secret configuration, never by source-code literals
+- The database connection string is read from
+  `ConnectionStrings/EventPassConnectionString`
 
 ## Start and Validate the Foundation
 
