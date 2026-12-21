@@ -1,13 +1,13 @@
 <!--
 Sync Impact Report:
-- Version change: 1.0.0 -> 1.0.1
+- Version change: 1.0.1 -> 1.0.2
 - Modified principles: none (initial governed constitution)
 - Added principles: API-First Architecture; Presentation-Only Frontend; Code Quality;
   Documented APIs; Testing; Accessible Experiences
 - Added sections: Technology Stack; Development Standards
 - Removed sections: none
-- Modified constraints: SQL Server persistence is fixed to LocalDB on localhost
-  with Windows Authentication.
+- Modified constraints: Removed implementation-specific database hosting details;
+  the implementation plan carries project-specific infrastructure decisions.
 - Follow-up TODOs: none.
 -->
 
@@ -53,8 +53,8 @@ and manual keyboard and assistive-technology testing.
 
 - Frontend: React 19, TypeScript, and Bootstrap.
 - Backend: ASP.NET Core Web API on .NET 10.
-- Persistence: Repository pattern, Entity Framework Core, and SQL Server LocalDB
-  on localhost, accessed with Windows Authentication.
+- Persistence: Repository pattern and Entity Framework Core, with the persistence
+  engine selected in the implementation plan.
 
 ## Development Standards
 
@@ -78,4 +78,4 @@ The constitution MUST be amended with semantic versioning:
 - MINOR for new or materially expanded principles or sections.
 - PATCH for clarifications, wording, or non-semantic refinements.
 
-**Version**: 1.0.1 | **Ratified**: 2026-12-21 | **Last Amended**: 2026-12-21
+**Version**: 1.0.2 | **Ratified**: 2026-12-21 | **Last Amended**: 2026-12-21

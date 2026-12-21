@@ -129,14 +129,6 @@ baseline and verify that passing results are reproducible.
   change history.
 - **SEC-007**: Attendee name MUST be the only personal data stored by later registration
   workflows, while internal metadata may identify and safely persist each record.
-- **P0-FR-001**: All NuGet dependencies MUST use Central Package Management from the
-  solution-root `Directory.Packages.props`, with package references not repeating versions.
-- **P0-FR-002**: NuGet security audits MUST contain no Moderate, High, or Critical
-  findings; only Low or None severity findings are acceptable.
-- **P0-FR-003**: The solution MUST compile with zero compiler and analyzer warnings.
-- **P0-FR-004**: Database connection strings and all secrets MUST come from application
-  settings or development/host secret configuration, never source or project literals.
-
 *Traceability to the approved roadmap and baseline:* FR-004, FR-005, FR-006A-006D,
 FR-016B, FR-017, FR-029, FR-031A-031C, FR-042A-042B, NFR-008, NFR-010-013,
 SEC-004-005, and SEC-007.
@@ -160,7 +152,7 @@ SEC-004-005, and SEC-007.
 - **SC-002**: Fresh pilot initialization produces exactly 3 activities, 8 sessions,
   and 0 registrations per session.
 - **SC-003**: After a normal component restart, 100% of confirmed shared registrations
-  remain available in SQL Server LocalDB on localhost and no duplicate state copy is created.
+  remain available in the configured persistent store and no duplicate state copy is created.
 - **SC-004**: The foundation test suite completes successfully and includes coverage of
   fixed-session initialization, independent records, persistence, and data-integrity
   boundaries.
@@ -168,10 +160,6 @@ SEC-004-005, and SEC-007.
   with no known mismatch.
 - **SC-006**: A maintainer can run all prescribed foundation quality checks from the
   repository and receive a clear pass or failure result.
-- **SC-007**: A final solution build reports zero compiler and analyzer warnings.
-- **SC-008**: A NuGet audit reports only Low or None severity findings.
-- **SC-009**: A scan of source, project files, migrations, tests, and examples finds no
-  hardcoded database connection strings or secrets.
 
 ## Assumptions
 
@@ -180,8 +168,6 @@ SEC-004-005, and SEC-007.
   normal application operations.
 - The implementation will select existing project-appropriate tools without changing
   the approved business scope.
-- SQL Server LocalDB is available on localhost for development and test environments,
-  and Windows Authentication is used instead of stored SQL credentials.
 - Phase 0 excludes catalogue, registration, editing, deletion, refresh, and release
   workflows defined for later phases.
 - The acceptance environment and deployment configuration will be supplied when this

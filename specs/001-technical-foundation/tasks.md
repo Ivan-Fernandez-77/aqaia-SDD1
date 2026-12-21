@@ -27,7 +27,7 @@ quality tooling.
   versions and no per-project versions
 - [ ] T009 [P] Configure solution build settings to treat compiler and analyzer warnings
   as errors in the solution and project configuration
-- [ ] T010 [P] Configure NuGet auditing in the solution and repository build scripts so
+- [ ] T010 Configure NuGet auditing in the solution and repository build scripts so
   Moderate, High, and Critical findings fail the build
 - [ ] T011 [P] Configure build, formatting, lint, type-check, and test scripts at
   repository root
@@ -58,20 +58,21 @@ quality tooling.
 - [ ] T018 Add the SQL Server LocalDB repository implementation in
   `src/EventPass.Infrastructure/Repositories/`
 - [ ] T019 [P] Create `Activity.Id`, `Activity.name`, and
-  `Activity.fixedDisplayContent` as defined
-  from `specs/001-technical-foundation/data-model.md` in `src/EventPass.Domain/`
-- [ ] T020 [P] Create the Session entity with `Session.activityIdentity`,
-  `Session.weekday`, `Session.startTime`, and `Session.capacityLimit` as defined in
+  `Activity.fixedDisplayContent` as defined in
   `specs/001-technical-foundation/data-model.md` in `src/EventPass.Domain/`
-- [ ] T021 [P] Create the Registration entity with `Registration.id`,
-  `Registration.sessionIdentity`, `Registration.attendeeName`, creation-order metadata,
-  and concurrency metadata as defined in
+- [ ] T020 [P] Create `Session.activityIdentity`, `Session.weekday`, `Session.startTime`,
+  and `Session.capacityLimit` as defined in
+  `specs/001-technical-foundation/data-model.md` in `src/EventPass.Domain/`
+- [ ] T021 [P] Create `Registration.id`, `Registration.sessionIdentity`,
+  `Registration.attendeeName`, `Registration.creationOrder`, and
+  `Registration.concurrencyMetadata` as defined in
   `specs/001-technical-foundation/data-model.md` in `src/EventPass.Domain/`
 - [ ] T022 Create EF Core mappings for `Activity.Id`, `Activity.name`,
   `Activity.fixedDisplayContent`, `Session.activityIdentity`, `Session.weekday`,
   `Session.startTime`, `Session.capacityLimit`, `Registration.id`,
   `Registration.sessionIdentity`, `Registration.attendeeName`,
-  `Registration.creationOrder`, and `Registration.concurrencyMetadata` in
+  `Registration.creationOrder`, and `Registration.concurrencyMetadata` as defined in
+  `specs/001-technical-foundation/data-model.md` in
   `src/EventPass.Infrastructure/Persistence/`
 - [ ] T023 Create and apply the initial database migration in
   `src/EventPass.Infrastructure/Persistence/Migrations/`
@@ -82,6 +83,7 @@ quality tooling.
 - [ ] T026 Configure OpenAPI documentation in `src/EventPass.Api/Program.cs`
 - [ ] T027 Verify the solution builds with zero compiler and analyzer warnings and fails
   on warnings in the solution build configuration
+
 **Checkpoint**: Foundation infrastructure, persistence, CPM, auditing, and warning gates
 are ready.
 
@@ -126,13 +128,13 @@ confirm no create/edit/delete registration UI or endpoint exists.
 registration state and empty fresh-pilot lists.
 
 **Independent Test**: Fresh initialization returns 3 activities and 8 sessions with 0
-registrations; normal restart preserves LocalDB state; duplicate names remain separate.
+registrations; normal restart preserves configured persistence; duplicate names remain separate.
 
 ### Tests for User Story 2
 
 - [ ] T036 [P] [US2] Add domain tests for fixed Activity and independent Session
   identities in `tests/EventPass.Domain.UnitTests/`
-- [ ] T037 [P] [US2] Add SQL Server LocalDB restart-persistence tests in
+- [ ] T037 [P] [US2] Add configured-persistence restart tests in
   `tests/EventPass.Infrastructure.IntegrationTests/`
 - [ ] T038 [P] [US2] Add fresh-pilot initialization tests for 3 activities, 8 sessions,
   and empty registration lists in
@@ -153,8 +155,8 @@ registrations; normal restart preserves LocalDB state; duplicate names remain se
   `src/EventPass.Infrastructure/Persistence/`
 - [ ] T044 [US2] Add data-integrity checks that occupancy is the registration count,
   never the count of unique names, in `src/EventPass.Domain/`
-- [ ] T045 [US2] Ensure SQL Server LocalDB Windows Authentication configuration contains
-  no stored SQL credentials and keeps the connection string in application settings in
+- [ ] T045 [US2] Ensure the configured database authentication contains no stored SQL
+  credentials and keeps the connection string in application settings in
   `src/EventPass.Api/appsettings.Development.json` at
   `ConnectionStrings/EventPassConnectionString`
 
@@ -176,8 +178,8 @@ specific failure, and public contracts match implementation.
   `tests/EventPass.Api.IntegrationTests/`
 - [ ] T047 [P] [US3] Add application unit tests for domain and service boundaries in
   `tests/EventPass.Application.UnitTests/`
-- [ ] T048 [P] [US3] Add infrastructure integration tests for LocalDB initialization
-  and restart behavior in
+- [ ] T048 [P] [US3] Add infrastructure integration tests for configured-persistence
+  initialization and restart behavior in
   `tests/EventPass.Infrastructure.IntegrationTests/`
 
 ### Implementation for User Story 3
@@ -203,7 +205,7 @@ specific failure, and public contracts match implementation.
 
 - [ ] T055 [P] Document CPM, `Directory.Packages.props`, and NuGet audit usage in
   `specs/001-technical-foundation/quickstart.md`
-- [ ] T056 [P] Document LocalDB setup and Windows Authentication prerequisites in
+- [ ] T056 Document configured-persistence setup and authentication prerequisites in
   `specs/001-technical-foundation/quickstart.md`
 - [ ] T057 [P] Align the plan, data model, contracts, and tasks with the project
   constitution in `specs/001-technical-foundation/`
@@ -233,12 +235,13 @@ specific failure, and public contracts match implementation.
 
 ## Parallel Opportunities
 
-- T007-T012 can run in parallel after project structure exists.
+- T007-T009 and T011-T012 can run in parallel after project structure exists.
 - T019-T021 domain entities can run in parallel.
 - T028-T030 US1 tests can run in parallel.
 - T036-T039 US2 tests can run in parallel.
 - T046-T048 US3 tests can run in parallel.
-- T055-T058 and T061-T062 are parallelizable polish checks where dependencies allow.
+- T055, T057-T058, T061-T062 are parallelizable polish checks where dependencies allow.
+- T056 follows T055 because both update `quickstart.md`.
 
 ## Implementation Strategy
 
@@ -250,7 +253,7 @@ specific failure, and public contracts match implementation.
 
 ### Incremental Delivery
 
-1. Add US2 and verify fixed shared LocalDB persistence.
+1. Add US2 and verify fixed shared persistence.
 2. Add US3 and verify repeatable quality, audit, and zero-warning checks.
 3. Complete polish and quickstart validation.
 
