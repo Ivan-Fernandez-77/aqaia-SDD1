@@ -13,30 +13,33 @@ and testing of each story.
 **Purpose**: Initialize the solution, projects, package management, persistence, and
 quality tooling.
 
-- [ ] T001 Create the solution and project folders under `src/` and `tests/` per
+- [X] T001 Create the solution and project folders under `src/` and `tests/` per
   `specs/001-technical-foundation/plan.md`
-- [ ] T002 Create the ASP.NET Core Web API project in `src/EventPass.Api/`
-- [ ] T003 Create the application project in `src/EventPass.Application/`
-- [ ] T004 Create the domain project in `src/EventPass.Domain/`
-- [ ] T005 Create the infrastructure project in `src/EventPass.Infrastructure/`
-- [ ] T006 Create the React 19, TypeScript, and Bootstrap frontend project in
+- [X] T002 Create the ASP.NET Core Web API project in `src/EventPass.Api/`
+- [X] T003 Create the application project in `src/EventPass.Application/`
+- [X] T004 Create the domain project in `src/EventPass.Domain/`
+- [X] T005 Create the infrastructure project in `src/EventPass.Infrastructure/`
+- [X] T006 Create the React 19, TypeScript, and Bootstrap frontend project in
   `src/EventPass.Web/`
-- [ ] T007 [P] Add project references for API, application, domain, and infrastructure
+- [X] T007 [P] Add project references for API, application, domain, and infrastructure
   boundaries in `src/`
-- [ ] T008 Create root `Directory.Packages.props` with centrally managed NuGet package
+- [X] T008 Create root `Directory.Packages.props` with centrally managed NuGet package
   versions and no per-project versions
-- [ ] T009 [P] Configure solution build settings to treat compiler and analyzer warnings
+- [X] T009 [P] Configure solution build settings to treat compiler and analyzer warnings
   as errors in the solution and project configuration
-- [ ] T010 Configure NuGet auditing in the solution and repository build scripts so
+- [X] T010 Configure NuGet auditing in the solution and repository build scripts so
   Moderate, High, and Critical findings fail the build
-- [ ] T011 [P] Configure build, formatting, lint, type-check, and test scripts at
+- [X] T011 [P] Configure build, formatting, lint, type-check, and test scripts at
   repository root
-- [ ] T012 [P] Create API, application, domain, infrastructure, and frontend test project
+- [X] T012 [P] Create API, application, domain, infrastructure, and frontend test project
   directories in `tests/`
-- [ ] T013 Configure SQL Server LocalDB on localhost and Windows Authentication using
+- [X] T013 Configure SQL Server LocalDB on localhost and Windows Authentication using
   `ConnectionStrings/EventPassConnectionString` in
   `src/EventPass.Api/appsettings.Development.json`; verify
   no database connection string or secret is hardcoded in source code
+- [X] T014 Remove the template WeatherForecast demo API controller and model from
+  `src/EventPass.Api/Controllers/WeatherForecastController.cs` and
+  `src/EventPass.Api/WeatherForecast.cs`
 
 ---
 

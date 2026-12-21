@@ -1,0 +1,31 @@
+# Build outputs
+bin/
+obj/
+dist/
+build/
+node_modules/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# .NET
+packages/
+*.dll
+*.pdb
+
+# Logs and local files
+*.log
+.env
+.env.*
+*.tmp
+*.swp
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
