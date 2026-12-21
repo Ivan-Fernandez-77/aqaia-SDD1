@@ -1,0 +1,1 @@
+/speckit-specify Phase 0 — Minimum technical foundation, as defined in docs/implementation-plan.md. Follow the referenced requirements and project constitution. Limit scope to Phase 0.
